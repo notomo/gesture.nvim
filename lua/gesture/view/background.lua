@@ -71,7 +71,7 @@ function Background.open(winblend)
       callback = function()
         require("gesture.command").cancel(window_id)
       end,
-    }, vim.version:le("0.13") and { buffer = bufnr } or { buf = bufnr })
+    }, { buf = bufnr })
   )
 
   local ns = vim.api.nvim_create_namespace("gesture")
