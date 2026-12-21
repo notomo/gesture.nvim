@@ -13,10 +13,9 @@ function Point.new(x, y)
 end
 
 local Y = function(p1, p2)
-  local b = (p1.x * p2.y - p2.x * p1.y) / (p1.x - p2.x)
-  local a = (p1.y - b) / p1.x
+  local slope = (p2.y - p1.y) / (p2.x - p1.x)
   return function(x)
-    return a * x + b
+    return slope * (x - p1.x) + p1.y
   end
 end
 

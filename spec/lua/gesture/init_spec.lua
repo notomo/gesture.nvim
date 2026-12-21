@@ -603,6 +603,22 @@ describe("gesture.draw()", function()
 
     assert.shown_in_view("DOWN")
   end)
+
+  for _, positions in ipairs({
+    { name = "from", { row = 1, col = 0 }, { row = 11, col = 20 } },
+    { name = "to", { row = 1, col = 20 }, { row = 11, col = 0 } },
+  }) do
+    it(("can draw a diagonal line %s the leftmost column"):format(positions.name), function()
+      vim.o.mousemoveevent = true
+
+      vim.api.nvim_input_mouse("left", "press", "", 0, positions[1].row, positions[1].col)
+      gesture.draw()
+      vim.api.nvim_input_mouse("left", "drag", "", 0, positions[2].row, positions[2].col)
+      gesture.draw()
+
+      assert.shown_in_view(positions[2].col > positions[1].col and "RIGHT" or "LEFT")
+    end)
+  end
 end)
 
 describe("gesture.finish()", function()
